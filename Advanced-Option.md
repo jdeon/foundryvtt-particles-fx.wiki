@@ -46,6 +46,7 @@ For function varibles the following input is reserved and if used the variables 
 
 #### Examples
 This behaviour could be used to use another than linear change : 
+![Square root velocity](https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-root-velocity.gif?raw=true)
 ```
 game.modules.get("particule-fx").api.emit.spray('breath','fire',{
     source :source.id, 
@@ -60,6 +61,7 @@ game.modules.get("particule-fx").api.emit.spray('breath','fire',{
 ```
 
 To change the behavior during the lifetime : 
+![Particles with time behavior](https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-timed-behavior.gif?raw=true)
 ```
 game.modules.get("particule-fx").api.emit.spray('breath',{
     source :source.id, 
