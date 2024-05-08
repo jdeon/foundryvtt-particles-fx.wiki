@@ -7,18 +7,16 @@ The spray particles are emitted from a source and move with a velocity in a dire
 
 ![Spray animation](https://github.com/jdeon/foundryvtt-particles-fx/tree/main/doc/pfx-spray-Animation.gif)
 
-![](https://github.com/jdeon/foundryvtt-particles-fx/tree/main/doc/pfx-spray-Animation.gif)
-
 ## Graviting particles
 The graviting particles turn around the source with a velocity at a distance defined by a radius.
 
-![](https://github.com/jdeon/foundryvtt-particles-fx/tree/main/doc/pfx-gravitate-Animation.gif)
+![Gravitate animation](https://github.com/jdeon/foundryvtt-particles-fx/tree/main/doc/pfx-gravitate-Animation.gif)
 
 
 ## Missile particles
 The missile method emits a spray particles that is used to emit sub particles.
 
-![](https://github.com/jdeon/foundryvtt-particles-fx/tree/main/doc/pfx-missile-Animation.gif)
+![Missile animation](https://github.com/jdeon/foundryvtt-particles-fx/tree/main/doc/pfx-missile-Animation.gif)
 
 
 ## Stop all emissions
