@@ -8,7 +8,7 @@ The module contains several methods to generate particles :
 * By chat message using /pfx prefix for prefill template ([Example](https://github.com/jdeon/foundryvtt-particles-fx/wiki/Call-by-chat-messages)).
 * By script using api methods for more complexe behavior ([Example](https://github.com/jdeon/foundryvtt-particles-fx/wiki/Call-by-script)).
 
-![Poison breath exemple](https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-poison-Animation.gif")
+![Poison breath exemple](https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-poison-Animation.gif)
 
 Wiki index : 
 * [Settings](https://github.com/jdeon/foundryvtt-particles-fx/wiki/Settings)
