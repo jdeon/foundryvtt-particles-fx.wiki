@@ -1,3 +1,4 @@
+Emission methods
 The emission methods is used to interpret the input and manage the particles during their lifetime. The method returns its id.
 
 Spray particles
