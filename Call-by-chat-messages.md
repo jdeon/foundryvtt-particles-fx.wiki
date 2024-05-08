@@ -2,8 +2,8 @@ You can start or stop emission by chat with command "/pfx".
 It adds a message response in the chat.
 
 Commands :
-* /pfx stopAll
-* /pfx stopById *id* 
+* /pfx stopAll *--instant*
+* /pfx stopById *id* *--instant*
 * /pfx spray *prefillMotionTemplate* *prefillColorTemplate*
 * /pfx gravitate *prefillMotionTemplate* *prefillColorTemplate*
 * /pfx missile *prefillMotionTemplate* *prefillColorTemplate*
@@ -11,4 +11,5 @@ Commands :
 
 ```/pfx spray ray death```
 
-> To stop a command, you can add the param *--instant* to not have to wait the end of the particles lifetime.
+> The parameters *prefillXXXTemplate* are optionnal, if it is not given, we are using the default prefill.
+> The parameter *--instant* is optionnal, if used, on stop a command, to not have to wait the end of the particles lifetime.
