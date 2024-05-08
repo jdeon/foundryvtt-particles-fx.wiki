@@ -5,6 +5,8 @@ The method returns its id.
 ## Spray particles
 The spray particles are emitted from a source and move with a velocity in a direction define by an angle.
 
+![Spray animation](https://github.com/jdeon/foundryvtt-particles-fx/tree/main/doc/pfx-spray-Animation.gif)
+
 ![](https://github.com/jdeon/foundryvtt-particles-fx/tree/main/doc/pfx-spray-Animation.gif)
 
 ## Graviting particles
