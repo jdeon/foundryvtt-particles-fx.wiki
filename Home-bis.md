@@ -5,5 +5,5 @@ The purpose of this module is to generate animations by spawning particles and m
 
 
 The module contains several methods to generate particles : 
-* By chat message using /pfx prefix for prefill template
-* By script using api methods for prefill template, custom emitter or advance emitter
+* By chat message using /pfx prefix for prefill template.
+* By script using api methods for more complexe behavior.
