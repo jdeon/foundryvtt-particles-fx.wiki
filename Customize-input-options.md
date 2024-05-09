@@ -1,18 +1,18 @@
-The advanced options is a json object to customize the emitters. If one parameter is not define in the input, the script take the default value.
+The advanced options is a JSON object to customize the emitters. If one parameter is not defined in the input, the script take the default value.
 
 ## Input Default Parameters
 The input is a json file with the following paramaters. If the parameter is not define in the input, the script take the default value.
-This are all the parameters possible to use.
-> Notice that if the value XXXend is not given, but the value XXXstart is given, the start value overrides the default end value.
+This are all the parameters possible to use:
+> Note that if the value XXXend is not given, but the value XXXstart is given, the start value also overrides the default end value.
 
-| Parameter name  | accepted value          |  Description          | Default value |
+| Parameter name  | Accepted value          |  Description          | Default value |
 | :--------------- |:---------------:|:---------------:| -----:|
 |        source                    |             Placeable object id or an object with x and y attributes with default pattern inside   | Source of the emission if it's a placeable object id, the source is the center of the object and it follow the object  |  {x:0,y:0}  |
 |        maxParticles             |   Number                | Max particles allow at the same time for the emitter, if exceed we waiting for a particle to end before emitting another one               |   1000         |
 |        spawningFrequence         |   Number                | Frequence between each emission                                |    3          |
 |        spawningNumber            |   Number                | Number of particles emit at during each frequence              |    1          |
 |        emissionDuration          |   Number                | End particles emission at the end of the duration              |   loop infinitely if undefined       |
-|        particleVelocityStart    |   Default pattern       | Velocity of the particle at the spawning (in px/sec)          |   200%        |
+|        particleVelocityStart    |   Default pattern       | Velocity of the particle at spawning (in px/sec)          |   200%        |
 |        particleVelocityEnd      |   Default pattern       | Velocity of the particle at his end (in px/sec)               |   50%         |
 |        particleSizeStart        |   Default pattern of number or object with x and y | Size of the particle at the spawning (in px)       |   10          |
 |        particleSizeEnd          |   Default pattern of number or object with x and y | Size of the particle at his end (in px)            |   '10_25'     |
@@ -25,17 +25,17 @@ This are all the parameters possible to use.
 |        alphaEnd                  |   Default pattern between 0 and 1   | Alpha color of the particle at his end            |   0           |
 |        vibrationAmplitudeStart   |   Default pattern between 0 and 1   | Amplitude of vibration in perpendicular direction of velocity at the spawning (in px)                                |   0           |
 |        vibrationAmplitudeEnd     |   Default pattern between 0 and 1   | Amplitude of vibration in perpendicular direction of velocity at his end (in px)                                |   0           |
-|        vibrationFrequencyStart   |   Default pattern between 0 and 1   | Frequence of vibration in perpendicular direction of velocity at the spawning (in milli-sec)                         |   0           |
-|        vibrationFrequencyEnd     |   Default pattern between 0 and 1   | Frequence of vibration in perpendicular direction of velocity at his end (in milli-sec)                         |   0           |
+|        vibrationFrequencyStart   |   Default pattern between 0 and 1   | Frequency of vibration in perpendicular direction of velocity at the spawning (in milli-sec)                         |   0           |
+|        vibrationFrequencyEnd     |   Default pattern between 0 and 1   | Frequency of vibration in perpendicular direction of velocity at his end (in milli-sec)                         |   0           |
 
 
 ## Spraying emission
-| Parameter name  | accepted value          |  Description          | Default value |
+| Parameter name  | Accepted value          |  Description          | Default value |
 | :--------------- |:---------------:|:---------------:| -----:|
 |  target               |  Placeable object id or an object with x and y attributes with default pattern inside | The target of the emission, it use to change the angle of the direction and prolonge lifetime of the particles     |    undefined         |
 |  positionSpawning     |  Object with x and y attributes with default pattern inside  | Gap coordinate between source and the real position spawning of the particle (in px)                 |  {x:0,y:0}        |
-|  particleAngleStart  |  Default pattern  | Direction of the particle at the spawning (in degree)    |   '0_360'     |
-|  particleAngleEnd    |  Default pattern  | Direction of the particle at his end (in degree)         |   undefined   |
+|  particleAngleStart  |  Default pattern  | Direction of the particle at the spawning (in degrees)    |   '0_360'     |
+|  particleAngleEnd    |  Default pattern  | Direction of the particle at his end (in degrees)         |   undefined   |
 
 > **Example**
 > To emit particles from a choosen tile direct to a specific token with a constant velocity of 100 px/s
@@ -45,7 +45,7 @@ This are all the parameters possible to use.
 ## Graviting particles
 > In this method the particleVelocityStart and the particleVelocityEnd are angular velocities (degree/sec)
 
-| Parameter name  | accepted value          |  Description          | Default value |
+| Parameter name  | Accepted value          |  Description          | Default value |
 | :--------------- |:---------------:|:---------------:| -----:|
 |  particleAngleStart  |  Default pattern  | Angle where the particle spawn (in degree)                                        |   '0_360'     |
 |  particleRadiusStart |  Default pattern  | Distance between particle and source at the spawning (in px)                      |   '100%'      |
@@ -57,7 +57,7 @@ This are all the parameters possible to use.
 > ```particlesFx.gravitateParticles({source : token.id , particleRadiusStart : '200%', particleRadiusEnd : 5, onlyEmitterFollow : true})```
 
 
-## Default pattern
+## Default patterns
 For the majority of the parameters you can use multiple patterns :
 * Number (ex:9)                   : The direct value
 * String (ex:'9')                 : The value converted to Number
