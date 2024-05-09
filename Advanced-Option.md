@@ -82,3 +82,7 @@ game.modules.get("particule-fx").api.emit.spray('breath',{
     }
 })
 ```
+
+### Known issue
+#### Decimal number
+For now, the dot is forbidden in function variable (except in "Math.") so decimal number is not possible. You need to either store the number in a non-function variable and use it as parameter or use a fration version (4.21 become 421/100).
