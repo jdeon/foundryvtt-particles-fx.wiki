@@ -1,11 +1,11 @@
 _**Since v2.1.0**_
 
-The attribute advanced exist in the input to handle advance behaviour
+The attribute advanced exists in the input to handle advance behaviour
 
 ## Variables
 
 ```advanced.variables```
-You can add variables inside with the name of your choice with a value using a default pattern or be function (only using operators, Math object and condition)
+You can add variables inside with the name of your choice with a value using a default pattern or a function (only using operators, Math object and condition).
 
 ```js
   [...]
@@ -17,7 +17,7 @@ You can add variables inside with the name of your choice with a value using a d
   }
 ``` 
 
-This variables will be compute at the particles generation and be propagate in all input with the name of the input inside {{}} to link the value between multiple input.
+These variables will be compute at the particles generation and be propagate in all input with the name of the input inside {{}} to link the value between multiple input.
 
 
 ```js
@@ -39,13 +39,13 @@ game.modules.get("particule-fx").api.emit.spray({
 ``` 
 
 ### Timed focus input
-For function varibles the following input is reserved and if used the variables will be computed at each frame (for this reason, it could slow the time on frame ) : 
+For function variables the following input is reserved and if used the variables will be computed at each frame (for this reason, it could slow the time on the frame) : 
 * "dt" : /Delta time with last frame
 * "lt": Lifetime (time of existence in millisecond)
 * "tp : Percentage of living time (0 at creation and 1 at death)
 
 #### Examples
-This behaviour could be used to use another than linear change : 
+This behavior could be used to use another than linear change : 
 ![Square root velocity](https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-root-velocity.gif?raw=true)
 ```
 game.modules.get("particule-fx").api.emit.spray('breath','fire',{
