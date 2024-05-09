@@ -1,6 +1,6 @@
 ## module APIs
 
-You can access to the modules APIs with the script ```game.modules.get("particule-fx").api```. 
+You can access to the module's APIs with the script ```game.modules.get("particule-fx").api```. 
 
 * To emit spray particles, you need to use a macro to call the method ```xxx.api.emit.spray(prefillMotionTemplateName, prefillColorTemplate, customInput)``` 
 * To emit graviting particles, you need to use a macro to call the method ```xxx.api.emit.gravit(prefillMotionTemplateName, prefillColorTemplate, customInput)``` 
@@ -18,7 +18,7 @@ You can access to the modules APIs with the script ```game.modules.get("particul
 
 ## particlesFx windows object
 
-All this methods can also be calls with the object inside the window element 'particlesFx' with the same parameters and behaviour:
+All this methods can also be called with the object inside the window element 'particlesFx' with the same parameters and behaviour:
 * particlesFx.sprayParticles(XXX)
 * particlesFx.gravitateParticles(XXX)
 * particlesFx.missileParticles(XXX)
