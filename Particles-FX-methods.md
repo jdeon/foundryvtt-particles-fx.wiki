@@ -1,10 +1,10 @@
-The emission methods is used to interpret the input and manage the particles during their lifetime.
+The emission methods are used to interpret the input and manage the particles during their lifetime.
 The method returns its id.
 
 ## Generate Emission
 
 ### Spray particles
-The spray particles are emitted from a source and move with a velocity in a direction define by an angle.
+The spray particles are emitted from a source and move with a velocity in a direction defined by an angle.
 
 ![Spray animation](https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-spray-Animation.gif?raw=true)
 
@@ -15,7 +15,7 @@ The graviting particles turn around the source with a velocity at a distance def
 
 
 ### Missile particles
-The missile method emits a spray particles that is used to emit sub particles.
+The missile method emits a spray particles that are used to emit sub particles.
 
 ![Missile animation](https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-missile-Animation.gif?raw=true)
 
