@@ -1,4 +1,4 @@
-If the source is a measured template, it will override some input properties (like angle) to match with the measured tools. For each measured template type, it works differently depending on the average velocity value :
+Id the emitter is of spraying type and the source is a measured template, it will override some input properties (like angle) to match with the measured tools. For each measured template type, it works differently depending on the average velocity value :
 
 | Measured template type | Positive velocity | Null velocity | Negative Velocity |
 | :--------------- |:---------------:| :----------:| :------------:|
