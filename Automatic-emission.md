@@ -1,30 +1,5 @@
-_**Since v2.2.0**_
+“_**Since v2.2.0**_ 
 
-With a settings you can activate automatic emission at the use of a item.
+With settings, you can activate automatic emission upon the use of an item. It only works for the system DnD 5e. How It Works ------------ ### For DnD 5e Players need to select their token and a target token: * For melee attacks in range, it generates a slash animation. * For melee attacks out of range or ranged attacks, it generates a missile animation. * For buff spells, it generates an aura animation. * For spells with saves, it generates a vortex animation. The Color --------- ### For DnD 5e The color depends on the damage type or the spell school. Contribute for New Systems -------------------------- To add new systems, you can contribute to this module. You can add a new file in the `script\autoGeneration\system` folder. The class needs to export these methods: * `automationInitialisation` to handle the system hooks * `getColorsFromDamageRolls` to find a color for system damage * `getItemIdFromTemplate` to get the item ID from a placed template This class needs to be imported in `script\autoGeneration\automaticGeneration.service.js` under the `SUPPORTED_SYSTEM` object with the ID of the system.”
 
-It only work for the system dnd 5e. 
-
-
-## How it works
-
-### For DnD 5e
-The players need to select their token and a target token : 
-* For melee attack at range it generates a slash animation.
-* For melee attack out of range or range attack it generates missile animation.
-* For buff spell it generates an aura animation.
-* For spell with saves it generates  a vortex animation.
-
-## The color
-### For DnD 5e
-The color depends of the damage type or the spell school.
-
-## Contribute for new system
-
-To add new systems you can contribute to this module.
-You can add a new file in `script\autoGeneration\system` folder. The class need to export this methods : 
-* automationInitialisation, to handle the system hooks
-* getColorsFromDamageRolls, to find a color for system damage 
-* getItemIdFromTemplate, to get item id from a placed template
-
-This class need to be import in `script\autoGeneration\automaticGeneration.service.js` on SUPPORTED_SYSTEM object with the id of the system.
 
