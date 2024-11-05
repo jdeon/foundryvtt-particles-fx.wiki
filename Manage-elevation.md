@@ -7,6 +7,11 @@ The elevation of a particle has two consequences:
 * The particle size becomes bigger as it goes up in elevation. It showcases that it become “closer” to the viewer.
 You could manage the number of grids needed to double the particle size in the settings (10 by default). If you enter 0, it’s mean particle size won’t evolve.
 
+<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-gravitate-atom-Animation.gif"><br>
+*particlesFx.gravitateParticles('atom', {source :tokenId} )*<br>
+With and without elevation activate<br>
+<br>
+
 ## Properties
 To manage elevation, we got three new input properties: particleRiseRate(Start/End) and particleAxisElevationAngle.
 If the target has an elevation, the particleRiseRate and particleAxisElevationAngle will be update for particle to “face” the target.
