@@ -14,6 +14,10 @@ This are all the parameters possible to use:
 |        emissionDuration          |   Number                | End particles emission at the end of the duration              |   loop infinitely if undefined       |
 |        particleVelocityStart    |   Default pattern       | Velocity of the particle at spawning (in px/sec)          |   200%        |
 |        particleVelocityEnd      |   Default pattern       | Velocity of the particle at his end (in px/sec)               |   50%         |
+
+
+|        particleRiseRateStart  |  Default pattern between -1 and 1 | (Since 2.3.0) Fration of the velocity use to elevate particle at his start (1 go only up, 0 is for horizontal particles and , -0.5 go 30° down)  |   0         |
+|        particleRiseRateEnd  |  Default pattern between -1 and 1  | Fration of the velocity use to elevate particle at his end (1 go only up, 0 is for horizontal particles and , -0.5 go 30° down)                |   0         |
 |        particleSizeStart        |   Default pattern of number or object with x and y | Size of the particle at the spawning (in px)       |   10          |
 |        particleSizeEnd          |   Default pattern of number or object with x and y | Size of the particle at his end (in px)            |   '10_25'     |
 |        particleRotationStart    |   Default pattern       | Rotation of the particle at the spawning (in degree)          |   0           |
@@ -50,6 +54,7 @@ This are all the parameters possible to use:
 |  particleAngleStart  |  Default pattern  | Angle where the particle spawn (in degree)                                        |   '0_360'     |
 |  particleRadiusStart |  Default pattern  | Distance between particle and source at the spawning (in px)                      |   '100%'      |
 |  particleRadiusEnd   |  Default pattern  | Distance between particle and source at his end (in px)                           |   '50%'       |
+|  particleAxisElevationAngle |  Default pattern  | (Since 2.3.0) Angle of axis that elevate particles cut the horizontal plane of the source (in degree)              |   0        |
 |  onlyEmitterFollow    |  boolean          | If true only new particle is emit from the new position of the source if it move  |   false       |
 
 > **Example**
