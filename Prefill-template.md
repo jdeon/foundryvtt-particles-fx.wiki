@@ -79,6 +79,7 @@ All this methods can also be calls with the modules API 'game.modules.get("parti
 **atom (designed for gravitate)**
 <br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-gravitate-atom-Animation.gif"><br>
 *particlesFx.gravitateParticles('atom', {source :tokenId} )*<br>
+With and without elevation activate<br>
 <br>
 
 
