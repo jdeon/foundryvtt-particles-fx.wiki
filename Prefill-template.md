@@ -76,39 +76,49 @@ All this methods can also be calls with the modules API 'game.modules.get("parti
 *particlesFx.gravitateParticles('slash', {source :tokenId} )*<br>
 <br>
 
+**atom (designed for gravitate)**
+<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-gravitate-atom-Animation.gif"><br>
+*particlesFx.gravitateParticles('atom', {source :tokenId} )*<br>
+<br>
+
 
 ## Pre-existing prefill color template :
 **ice**
-<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-ice-Animation.gif"><br>
+<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-color-ice-Animation.gif"><br>
 *particlesFx.sprayParticles('breath', 'ice' )*<br>
 <br>
 
 **fire**
-<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-fire-Animation.gif"><br>
+<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-color-fire-Animation.gif"><br>
 *particlesFx.sprayParticles('breath', 'fire' )*<br>
 <br>
 
 **light**
-<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-light-Animation.gif"><br>
+<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-color-light-Animation.gif"><br>
 *particlesFx.sprayParticles('breath', 'light' )*<br>
 <br>
 
 **death**
-<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-death-Animation.gif"><br>
+<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-color-death-Animation.gif"><br>
 *particlesFx.sprayParticles('breath', 'death' )*<br>
 <br>
 
 **poison**
-<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-poison-Animation.gif"><br>
+<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-color-poison-Animation.gif"><br>
 *particlesFx.sprayParticles('breath', 'poison' )*<br>
 <br>
 
 **silver**
-<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-silver-Animation.gif"><br>
+<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-color-silver-Animation.gif"><br>
 *particlesFx.sprayParticles('breath', 'silver' )*<br>
 <br>
 
 **cyber**
-<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-cyber-Animation.gif"><br>
+<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-color-cyber-Animation.gif"><br>
 *particlesFx.sprayParticles('breath', 'cyber' )*<br>
+<br>
+
+**charm**
+<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-color-charm-Animation.gif"><br>
+*particlesFx.sprayParticles('breath', 'charm' )*<br>
 <br>
