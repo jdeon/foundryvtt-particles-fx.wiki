@@ -14,8 +14,6 @@ This are all the parameters possible to use:
 |        emissionDuration          |   Number                | End particles emission at the end of the duration              |   loop infinitely if undefined       |
 |        particleVelocityStart    |   Default pattern       | Velocity of the particle at spawning (in px/sec)          |   200%        |
 |        particleVelocityEnd      |   Default pattern       | Velocity of the particle at his end (in px/sec)               |   50%         |
-
-
 |        particleRiseRateStart  |  Default pattern between -1 and 1 | (Since 2.3.0) Fration of the velocity use to elevate particle at his start (1 go only up, 0 is for horizontal particles and , -0.5 go 30° down)  |   0         |
 |        particleRiseRateEnd  |  Default pattern between -1 and 1  | Fration of the velocity use to elevate particle at his end (1 go only up, 0 is for horizontal particles and , -0.5 go 30° down)                |   0         |
 |        particleSizeStart        |   Default pattern of number or object with x and y | Size of the particle at the spawning (in px)       |   10          |
