@@ -12,6 +12,8 @@ This are all the parameters possible to use:
 |        spawningFrequence         |   Number                | Frequence between each emission                                |    3          |
 |        spawningNumber            |   Number                | Number of particles emit at during each frequence              |    1          |
 |        emissionDuration          |   Number                | End particles emission at the end of the duration              |   loop infinitely if undefined       |
+|        freezeOnPause             |   boolean               | Does the emitter and particles stopduring game pause           |   true       |
+|        particleShape             |   CIRCLE, TOR, STAR or DIAMOND | Texture used for each sprite                            |   CIRCLE     |
 |        particleVelocityStart    |   Default pattern       | Velocity of the particle at spawning (in px/sec)          |   200%        |
 |        particleVelocityEnd      |   Default pattern       | Velocity of the particle at his end (in px/sec)               |   50%         |
 |        particleRiseRateStart  |  Default pattern between -1 and 1 | (Since 2.3.0) Fration of the velocity use to elevate particle at his start (1 go only up, 0 is for horizontal particles and , -0.5 go 30° down)  |   0         |
@@ -29,6 +31,7 @@ This are all the parameters possible to use:
 |        vibrationAmplitudeEnd     |   Default pattern between 0 and 1   | Amplitude of vibration in perpendicular direction of velocity at his end (in px)                                |   0           |
 |        vibrationFrequencyStart   |   Default pattern between 0 and 1   | Frequency of vibration in perpendicular direction of velocity at the spawning (in milli-sec)                         |   0           |
 |        vibrationFrequencyEnd     |   Default pattern between 0 and 1   | Frequency of vibration in perpendicular direction of velocity at his end (in milli-sec)                         |   0           |
+|        next                      |   Array       | More details on [Workflow](https://github.com/jdeon/foundryvtt-particles-fx/wiki/Particle's-workflow)                  |   [] |
 
 
 ## Spraying emission
