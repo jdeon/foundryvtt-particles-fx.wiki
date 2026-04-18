@@ -3,20 +3,20 @@ _**Since v2.4.0**_
 Workflows allow particle effects to trigger additional emissions based on lifecycle events.
 They provide a way to chain particle behaviors dynamically, without manually orchestrating multiple API calls.
 
-## Next property
+## Next property definition
 
 A workflow is defined through the *next* property of a particle template.
 
 `next` contain an array of object with the following attributes :
 * type: what trigger should activate emmission
 * particleInputs : Array if data defining the wanted emitter
-* delay : an optional delay before execution
+* delay : an optional delay before execution in second
 
 Workflows are automatically handled by the system and do not require manual management once defined.
 
 ### Trigger Types
 
-Workflows are executed at specific moments during the lifecycle of an emission or a particle.
+Workflows are executed at specific moments during the lifecycle of an emission or a particle. It's define in the `type` property.
 
 Available trigger types are:
 
@@ -29,6 +29,125 @@ Each workflow is only triggered when its corresponding event occurs.
 
 ### Particle inputs 
 
+This define the caracteristics of the following emission. It's an array containing one of : 
+* chat command (without /pfx) ```"spray fire breath"```
+* array of prefill template definition and/or customisation ```["spray", "fire", "breath", {"target": "abcde"}]```
+
+If you only give the customization object, don't forget to define the type between "Spraying", "Missile" and "Graviting". If no type is provided, the system defaults to a spray emission.
+
+## How it works
+
+1. When the type of event is trigger it save the position of the source of the emmission or the particle (depending of the type of event).
+2. The system waits for the optional delay. If emitter or particle still exist, position is update.
+3. Each particleInput generates a new emitter
+4. If not given, the source property is fill with the last position. And the target with the current traget.
+5. Emitters are tracked until completion
+
+Workflows can recursively trigger other workflows, if the next property is also defined in the parent particleInputs.
+
+## ID
+
+Emitter create by workflow inherite of the source emitter id. 
+To ensure uniqueness and traceability, each workflow generates its own emitter IDs based on:
+
+* the source emitter
+* the number of previous emitter
+* the trigger type
+* the workflow index
+* the particle (if applicable)
+* the index of the particleInput handled
+
+=> ```{orginalEmitterId}-step{nestedNextNumber}-{minimizeWorkflowType}{worflowTriggerIndex}(-particleId)-{particleInputIndex}```
+
+Workflows are internally tracked and automatically cleaned up.
+
+## Break a workflow
+
+Stopping a emitter will destroy all his child emitter and block new emitter creation.
+
+But if you want to only disabled child emitter without destroying the parent, you can use :
+* Chat commands => /pfx stopWorkflow id --all --instant
+* api => game.modules.get("particule-fx").api.emit.stopWorkflow( isImmediate, all )
+
+The attribute all is to affect all workflow at once. In this case the `id` don't matter. Attribute instant/isImmediate remove all current particle link to the child emitter.
+
+## Example
+
+| Firework | Rayball |
+| :--------------- |:---------------:|
+| ![Firework Animation](https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/Workfow-emission-firework.gif?raw=true) | ![Rayball Animation](https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/Workfow-emission-rayball.gif?raw=true) |
+| ```{
+    source:source.id,
+    spawningFrequence: 1,
+    maxParticles: 20,
+    emissionDuration: 2500,
+    particleLifetime: [500, 750],
+    particleVelocityStart: '500%',
+    particleVelocityEnd: '100%',
+    next: [{
+      delay: 1,
+      type: "atParticleEnd",
+      particleInputs: [
+        ["spray", "explosion", {maxParticles: 20, particleVelocityStart: "50%", particleLifetime:250}]
+      ]
+    }]
+}``` | ```{
+    source:source.id,
+    spawningFrequence: 3,
+    maxParticles: 1000,
+    emissionDuration: 1000,
+    particleLifetime: [1000, 1500],
+    particleVelocityStart: 150,
+    particleVelocityEnd: 50,
+    particleAngleStart: '0_360',
+    particleRadiusStart: '100%',
+    particleRadiusEnd: '25%',
+    particleSizeStart: 10,
+    particleSizeEnd: '1_10',
+    alphaStart: 1,
+    alphaEnd: 0,
+    next: [{
+      delay: 1,
+      type: "atEmissionEnd",
+      particleInputs: [
+        {
+          source: source.id,
+          target: mainTargetID,
+          type: "Missile",
+          particleColorStart: [{x:250, y:250, z:50}, {x:'100_150', y:'200_225', z:250}],
+          particleColorEnd: [{x:250, y:'50_100', z:0}, {x:'150_220', y:'220_250', z:250}],
+          subParticles: {
+              type: "Graviting",
+              particleLifetime: 2000,
+              particleAngleStart: '0_360',
+              particleRadiusStart: '10%',
+              particleRadiusEnd: '50%',
+          },
+          next:[{
+            type: "atEmissionEnd",
+            particleInputs: secondaryTargetID.map((targetId) =>[{
+              source:mainTargetID,
+              target: targetId,
+              type: "Spraying",
+              emissionDuration: 1000,
+              next:[{
+                type: "atEmissionStart",
+                delay: 1,
+                particleInputs: [[
+                  { source:targetId, type: "Spraying" },
+                  "explosion",
+                  "charm"
+                ]]
+              }]  
+            },
+              'ray',
+              'light'
+            ])
+          }]
+        }
+      ]
+    }]
+}``` |
 ---------------------------------------------
 
 
@@ -55,65 +174,3 @@ The workflow is triggered when a particle ends
 A delay of 0.2 seconds is applied
 Multiple emissions are executed
 Particle Inputs
-
-The particleInputs field defines the emissions triggered by the workflow.
-
-Several formats are supported:
-
-Chat command format
-"spray fire"
-
-Interpreted the same way as a chat command.
-
-Array format
-["missile", { speed: 10 }]
-
-The first element can define the emission type, followed by arguments.
-
-Object format
-{ type: "gravitate", strength: 5 }
-
-Direct configuration object.
-
-If no type is provided, the system defaults to a spray emission.
-
-Execution
-
-When a workflow is triggered:
-
-A ParticleWorkflowStep is created
-The system waits for the optional delay
-Each particleInput generates a new emitter
-Emitters are tracked until completion
-
-Each generated emission receives:
-
-a computed source (particle position or template source)
-a target (automatically resolved if not provided)
-Chaining
-
-Workflows can recursively trigger other workflows.
-
-Each generated emitter can itself define a next property, allowing complex cascading effects.
-
-To ensure uniqueness and traceability, each workflow generates its own emitter IDs based on:
-
-the source emitter
-the trigger type
-the workflow index
-the particle (if applicable)
-Lifecycle and Cleanup
-
-Workflows are internally tracked and automatically cleaned up.
-
-All active workflows are stored in a global list
-They are removed once their emitters are finished or destroyed
-Delayed workflows are updated using the canvas ticker
-
-It is also possible to stop all workflows programmatically.
-
-Notes
-Workflows are fully event-driven and depend on emission/particle lifecycle
-They are designed for chaining effects, not replacing base emission APIs
-Delays are expressed in seconds and respect pause state when configured
-Source and target are automatically injected if not provided
