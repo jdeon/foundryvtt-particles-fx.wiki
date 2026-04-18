@@ -76,78 +76,10 @@ The attribute all is to affect all workflow at once. In this case the `id` don't
 | Firework | Rayball |
 | :--------------- |:---------------:|
 | ![Firework Animation](https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/Workfow-emission-firework.gif?raw=true) | ![Rayball Animation](https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/Workfow-emission-rayball.gif?raw=true) |
-| ```{
-    source:source.id,
-    spawningFrequence: 1,
-    maxParticles: 20,
-    emissionDuration: 2500,
-    particleLifetime: [500, 750],
-    particleVelocityStart: '500%',
-    particleVelocityEnd: '100%',
-    next: [{
-      delay: 1,
-      type: "atParticleEnd",
-      particleInputs: [
-        ["spray", "explosion", {maxParticles: 20, particleVelocityStart: "50%", particleLifetime:250}]
-      ]
-    }]
-}``` | ```{
-    source:source.id,
-    spawningFrequence: 3,
-    maxParticles: 1000,
-    emissionDuration: 1000,
-    particleLifetime: [1000, 1500],
-    particleVelocityStart: 150,
-    particleVelocityEnd: 50,
-    particleAngleStart: '0_360',
-    particleRadiusStart: '100%',
-    particleRadiusEnd: '25%',
-    particleSizeStart: 10,
-    particleSizeEnd: '1_10',
-    alphaStart: 1,
-    alphaEnd: 0,
-    next: [{
-      delay: 1,
-      type: "atEmissionEnd",
-      particleInputs: [
-        {
-          source: source.id,
-          target: mainTargetID,
-          type: "Missile",
-          particleColorStart: [{x:250, y:250, z:50}, {x:'100_150', y:'200_225', z:250}],
-          particleColorEnd: [{x:250, y:'50_100', z:0}, {x:'150_220', y:'220_250', z:250}],
-          subParticles: {
-              type: "Graviting",
-              particleLifetime: 2000,
-              particleAngleStart: '0_360',
-              particleRadiusStart: '10%',
-              particleRadiusEnd: '50%',
-          },
-          next:[{
-            type: "atEmissionEnd",
-            particleInputs: secondaryTargetID.map((targetId) =>[{
-              source:mainTargetID,
-              target: targetId,
-              type: "Spraying",
-              emissionDuration: 1000,
-              next:[{
-                type: "atEmissionStart",
-                delay: 1,
-                particleInputs: [[
-                  { source:targetId, type: "Spraying" },
-                  "explosion",
-                  "charm"
-                ]]
-              }]  
-            },
-              'ray',
-              'light'
-            ])
-          }]
-        }
-      ]
-    }]
-}``` |
+| <pre>{JSON: <br> source:source.id, <br> spawningFrequence: 1, <br> maxParticles: 20, <br>  emissionDuration: 2500, <br>  particleLifetime: [500, 750], <br> particleVelocityStart: '500%', <br> particleVelocityEnd: '100%', <br> next: [{ <br>  delay: 1, <br>    type: "atParticleEnd", <br> particleInputs: [ <br> ["spray", "explosion", {maxParticles: 20, particleVelocityStart: "50%", particleLifetime:250}] <br>] <br> }] <br>}</pre> | <pre>{JSON:<br>   source:source.id,<br>    spawningFrequence: 3,<br>    maxParticles: 1000,<br>    emissionDuration: 1000,<br>    particleLifetime: [1000, 1500],<br>    particleVelocityStart: 150, <br>    particleVelocityEnd: 50,<br>    particleAngleStart: '0_360',<br>    particleRadiusStart: '100%',<br>   particleRadiusEnd: '25%',<br>    particleSizeStart: 10,<br>    particleSizeEnd: '1_10',<br>    alphaStart: 1,<br>    alphaEnd: 0,<br>    next: [{<br>      delay: 1,<br>      type: "atEmissionEnd",<br>      particleInputs: [<br>        {<br>          source: source.id,<br>          target: mainTargetID,<br>          type: "Missile",<br>          particleColorStart: [{x:250, y:250, z:50}, {x:'100_150', y:'200_225', z:250}],<br>          particleColorEnd: [{x:250, y:'50_100', z:0}, {x:'150_220', y:'220_250', z:250}],<br>          subParticles: {<br>              type: "Graviting",<br>              particleLifetime: 2000,<br>              particleAngleStart: '0_360',<br>              particleRadiusStart: '10%',<br>              particleRadiusEnd: '50%',<br>          },<br>          next:[{<br>            type: "atEmissionEnd",<br>            particleInputs: secondaryTargetID.map((targetId) =>[{<br>              source:mainTargetID,<br>              target: targetId,<br>              type: "Spraying",<br>              emissionDuration: 1000,<br>              next:[{<br>                type: "atEmissionStart",<br>                delay: 1,<br>                particleInputs: [[<br>                  { source:targetId, type: "Spraying" },<br>                  "explosion",<br>                  "charm"<br>                ]]<br>              }]  <br>            },<br>              'ray',<br>              'light'<br>            ])<br>          }]<br>        }<br>      ]<br>    }]<br>}</pre> |
+
+
+
 ---------------------------------------------
 
 
