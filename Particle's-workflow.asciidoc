@@ -1,0 +1,118 @@
+_**Since v2.4.0**_
+
+Workflows allow particle effects to trigger additional emissions based on lifecycle events.
+They provide a way to chain particle behaviors dynamically, without manually orchestrating multiple API calls.
+
+## Next property
+
+A workflow is defined through the *next* property of a particle template.
+
+`next` contain an array of object with the following attributes :
+* type: what trigger should activate emmission
+* particleInputs : Array if data defining the wanted emitter
+* delay : an optional delay before execution
+
+Workflows are automatically handled by the system and do not require manual management once defined.
+
+### Trigger Types
+
+Workflows are executed at specific moments during the lifecycle of an emission or a particle.
+
+Available trigger types are:
+
+* atEmissionStart
+* atParticleStart
+* atEmissionEnd
+* atParticleEnd
+
+Each workflow is only triggered when its corresponding event occurs.
+
+
+---------------------------------------------
+
+
+
+Defining Workflows
+
+Workflows are defined inside a particle template using the next property.
+
+next: [
+  {
+    type: "atParticleEnd",
+    delay: 0.2,
+    particleInputs: [
+      "spray fire",
+      ["missile", { speed: 10 }],
+      { type: "gravitate", strength: 5 }
+    ]
+  }
+]
+
+In this example:
+
+The workflow is triggered when a particle ends
+A delay of 0.2 seconds is applied
+Multiple emissions are executed
+Particle Inputs
+
+The particleInputs field defines the emissions triggered by the workflow.
+
+Several formats are supported:
+
+Chat command format
+"spray fire"
+
+Interpreted the same way as a chat command.
+
+Array format
+["missile", { speed: 10 }]
+
+The first element can define the emission type, followed by arguments.
+
+Object format
+{ type: "gravitate", strength: 5 }
+
+Direct configuration object.
+
+If no type is provided, the system defaults to a spray emission.
+
+Execution
+
+When a workflow is triggered:
+
+A ParticleWorkflowStep is created
+The system waits for the optional delay
+Each particleInput generates a new emitter
+Emitters are tracked until completion
+
+Each generated emission receives:
+
+a computed source (particle position or template source)
+a target (automatically resolved if not provided)
+Chaining
+
+Workflows can recursively trigger other workflows.
+
+Each generated emitter can itself define a next property, allowing complex cascading effects.
+
+To ensure uniqueness and traceability, each workflow generates its own emitter IDs based on:
+
+the source emitter
+the trigger type
+the workflow index
+the particle (if applicable)
+Lifecycle and Cleanup
+
+Workflows are internally tracked and automatically cleaned up.
+
+All active workflows are stored in a global list
+They are removed once their emitters are finished or destroyed
+Delayed workflows are updated using the canvas ticker
+
+It is also possible to stop all workflows programmatically.
+
+Notes
+Workflows are fully event-driven and depend on emission/particle lifecycle
+They are designed for chaining effects, not replacing base emission APIs
+Delays are expressed in seconds and respect pause state when configured
+Source and target are automatically injected if not provided
