@@ -27,6 +27,7 @@ Available trigger types are:
 
 Each workflow is only triggered when its corresponding event occurs.
 
+### Particle inputs 
 
 ---------------------------------------------
 
