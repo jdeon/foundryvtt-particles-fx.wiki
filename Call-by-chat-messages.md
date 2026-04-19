@@ -13,6 +13,6 @@ Here is the list of all the commands (except the prefix and the first word, all 
 
 ```/pfx spray ray death```
 
-> The parameters "prefillXXXTemplate" are optional, if it is not given, we are using the default prefill.
-> The parameter "particleShape" is optional, it must be circle (default), diamond, tor or star.
-> The parameter "--instant" is optional, if used, on stop a command, to not have to wait the end of the particles lifetime.
+> The parameters "prefillXXXTemplate" are optional, if it is not given, we are using the default prefill. <br>
+> The parameter "particleShape" is optional, it must be circle (default), diamond, tor or star.  <br>
+> The parameter "--instant" is optional, if used, on stop a command, to not have to wait the end of the particles lifetime. 
