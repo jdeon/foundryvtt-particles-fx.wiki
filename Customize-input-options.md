@@ -70,3 +70,21 @@ For the majority of the parameters you can use multiple patterns :
 * Percent (ex:'9%')               : The value multiplied by the grid pixel (ex: if grid size is 50px, '10%' become 5px )
 * Undescored String (ex:'9_14')   : A random value between the two inclusive boundaries, percent accepted (ex: '10%_30%')
 * Array  (ex:[9,8,12])            : A random value of the array, the value can be a any of the default pattern (ex: [9,'8','12_15'])
+
+## Particle shape
+It's corresponding to the texture gived to the generate sprite. The default one is `CIRCLE`, shown on all gif. But there also are : 
+
+**diamond**
+<br><img width="50%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-shape-diamond-Animation.gif"><br>
+*/pfx spray breath diamond*<br>
+<br>
+
+**star**
+<br><img width="50%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-shape-star-Animation.gif"><br>
+*/pfx spray breath star*<br>
+<br>
+
+**tor**
+<br><img width="50%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-shape-tor-Animation.gif"><br>
+*/pfx spray breath tor*<br>
+<br>
