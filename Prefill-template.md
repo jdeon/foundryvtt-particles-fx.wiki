@@ -41,6 +41,11 @@ All this methods can also be calls with the modules API 'game.modules.get("parti
 *particlesFx.sprayParticles('sonar', {source :token.id} )*<br>
 <br>
 
+**flash(designed for spray or gravitate)**
+<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-spray-flash-Animation.gif"><br>
+*particlesFx.sprayParticles('flash', {source :token.id} )*<br>
+<br>
+
 **trail (designed for missile)**
 <br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-missile-trail-Animation.gif"><br>
 *particlesFx.missileParticles('trail', {source :token.id, target: target.id} )*<br>
