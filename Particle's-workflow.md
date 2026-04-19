@@ -8,8 +8,8 @@ They provide a way to chain particle behaviors dynamically, without manually orc
 A workflow is defined through the *next* property of a particle template.
 
 `next` contain an array of object with the following attributes :
-* type: what trigger should activate emmission
-* particleInputs : Array if data defining the wanted emitter
+* type: what [trigger](https://github.com/jdeon/foundryvtt-particles-fx/wiki/Particle%27s-workflow/trigger-types) should activate emmission
+* particleInputs : Array of [data](https://github.com/jdeon/foundryvtt-particles-fx/wiki/Particle%27s-workflow/particle-inputs) defining the wanted emitter
 * delay : an optional delay before execution in second
 
 Workflows are automatically handled by the system and do not require manual management once defined.
@@ -45,7 +45,7 @@ If you only give the customization object, don't forget to define the type betwe
 
 Workflows can recursively trigger other workflows, if the next property is also defined in the parent particleInputs.
 
-## ID
+## Generated emitter ID
 
 Emitter create by workflow inherite of the source emitter id. 
 To ensure uniqueness and traceability, each workflow generates its own emitter IDs based on:
