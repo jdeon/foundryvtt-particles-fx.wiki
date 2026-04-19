@@ -38,6 +38,26 @@ game.modules.get("particule-fx").api.emit.spray({
 })
 ``` 
 
+**Example**
+<br>
+![Hypnose macro](https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/Advance-variable-hypnotize.gif?raw=true)
+```js
+game.modules.get("particule-fx").api.emit.gravit( "charm",{
+    source :source.id, 
+    particleVelocityStart : 0,
+    particleRadiusStart : "100%",
+    particleRadiusEnd :0,
+    particleSizeStart : {x : "1%", y: 5},
+    particleAngleStart : "{{a}}",
+    particleRotationStart : "{{a}}",
+    advanced: {
+        variables : {
+            a : "0_360",
+        }
+    }
+})
+```
+
 ### Timed focus input
 For function variables the following input is reserved and if used the variables will be computed at each frame (for this reason, it could slow the time on the frame) : 
 * "dt" : /Delta time with last frame
@@ -61,23 +81,25 @@ game.modules.get("particule-fx").api.emit.spray('breath','fire',{
 ```
 
 To change the behavior during the lifetime : 
-![Particles with time behavior](https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-timed-behavior.gif?raw=true)
-```
-game.modules.get("particule-fx").api.emit.spray('breath',{
-    source :source.id, 
-    target: targetId , 
-    particleAngleStart: "{{realAngle}}",
-    particleVelocityEnd: "{{v}}",
-    spawningFrequence: 5,
+![Particles with time behavior](https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/Advance-timed-variable-concentrate.gif?raw=true)
+```js
+game.modules.get("particule-fx").api.emit.gravit("silver", {
+    source :source.id,
+    spawningFrequence: 1,
+    maxParticles: 20,
+    emissionDuration: 500,
+    particleLifetime: [500, 750],
+    particleVelocityStart : 0,
+    particleRadiusStart : "100%",
+    particleRadiusEnd : 0,
+    particleSizeStart : {x : "{{a}}%", y: "2%"},
+    particleAngleStart : "{{b}}",
+    particleRotationStart : "{{b}}",
+    alphaEnd: 1,
     advanced: {
         variables : {
-            realAngle : ({startAngle, tp}) => {
-              if(tp < 1/4) return startAngle * 4 * tp
-              return startAngle * 24 * (tp - 1/4)
-            },
-            startAngle : [-30,-15,'-5_5',15,30],
-            endVelocity : '10%_25%',
-            v : ({realAngle , endVelocity }) => endVelocity  + Math.abs(realAngle)/2,
+            a : ({tp}) => {if(tp < 5/10){ return tp * 98 + 2 } else { return 196 * (1 - tp) + 2}},
+           b : "0_360"
         }
     }
 })
