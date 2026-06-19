@@ -1,5 +1,10 @@
 The method emitting particles can be called with a prefill template. There are two kinds of template **prefillMotionTemplate** and **prefillColorTemplate** which can be combined. You can add an input to override some attributes of the prefill template.
-The order of the paramater is not important, for example ```particlesFx.sprayParticles('prefillMotionTemplate', 'prefillColorTemplate', {position: {x:100, y:'50_100'}})``` is the same as ```particlesFx.sprayParticles('prefillColorTemplate', {position: {x:100, y:'50_100'}}, 'prefillMotionTemplate')```
+The order of the paramater is not important, for example ```particlesFx.sprayParticles('prefillMotionTemplate', 'prefillColorTemplate',  'prefillColorTemplateBis', {position: {x:100, y:'50_100'}})``` is the same as ```particlesFx.sprayParticles('prefillColorTemplate', {position: {x:100, y:'50_100'}}, 'prefillMotionTemplate')```
+
+<br><img width="30%" src="https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-missile-curve-multitemplates.gif"><br>
+
+*particlesFx.missileParticles({source :source.id, target: game.user.targets.ids, pathType:"CURVE"}, 'trail', 'death', 'ice', 'star', 'tor')*<br>
+<br>
 
 ## Manage custom prefill template
 You can add some custom prefill template (motion or color) using the methods : ```particlesFx.addCustomPrefillMotionTemplate(key, {Advanced options})``` or ```particlesFx.addCustomPrefillColorTemplate(key, {Advanced options})```
