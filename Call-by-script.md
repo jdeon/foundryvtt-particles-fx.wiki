@@ -2,9 +2,9 @@
 
 You can access to the module's APIs with the script ```game.modules.get("particule-fx").api```. 
 
-* To emit spray particles, you need to use a macro to call the method ```xxx.api.emit.spray(prefillMotionTemplateName, prefillColorTemplate, customInput)``` 
-* To emit graviting particles, you need to use a macro to call the method ```xxx.api.emit.gravit(prefillMotionTemplateName, prefillColorTemplate, customInput)``` 
-* To emit missile particles, you need to use a macro to call the method ```xxx.api.emit.missile(prefillMotionTemplateName, prefillColorTemplate, customInput)```.  Advanced options has the same input as Spray particles with a nested object ```subParticles``` containing another input (spray or graviting) and type (equals to "Spraying" or "Graviting").
+* To emit spray particles, you need to use a macro to call the method ```xxx.api.emit.spray(prefillMotionTemplates, prefillColorTemplates, customInput)``` 
+* To emit graviting particles, you need to use a macro to call the method ```xxx.api.emit.gravit(prefillMotionTemplates, prefillColorTemplates, customInput)``` 
+* To emit missile particles, you need to use a macro to call the method ```xxx.api.emit.missile(prefillMotionTemplates, prefillColorTemplates, customInput)```.  Advanced options has the same input as Spray particles with a nested object ```subParticles``` containing another input (spray or graviting) and type (equals to "Spraying" or "Graviting").
 * Write a message to describe the emitter and a button to stop it ```xxx.api.emit.writeMessage(emitterId, isVerbal)```. isVerbal parameter also write advanced input in the message
 * To stop all emissions, you need to use a macro to call the method ```xxx.api.emit.stopAll(isInstantDelete)```.  instantDelete is a boolean parameter, if true, it delete all particles already emitted, false to stop only the emission (living particles are not killed).
 * To stop a specific emission, you need to use a macro to call the method ```xxx.api.emit.stop(id)```. Id is a number or a string :
