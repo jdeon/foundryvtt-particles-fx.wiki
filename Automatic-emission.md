@@ -6,7 +6,7 @@ It only works for the system DnD 5e.
 
 ## How It Works
 
-### For DnD 5e
+### For DnD 5e & PF 2e
 Players need to select their token and a target token:
 * For melee attacks in range, it generates a slash animation.
 * For melee attacks out of range or ranged attacks, it generates a missile animation.
@@ -16,6 +16,9 @@ Players need to select their token and a target token:
 ## The Color
 ### For DnD 5e
 The color depends on the damage type or the spell school.
+
+### For PF 2e
+The color depends on the damage type or a mix of all the spell traditions.
 
 ## Contribute for New Systems
 
