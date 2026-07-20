@@ -2,11 +2,11 @@ _**Since v2.2.0**_
 
 With settings, you can activate automatic emission upon the use of an item.
 
-It only works for the system DnD 5e.
+It only works for the system DnD 5e and PF2e.
 
 ## How It Works
 
-### For DnD 5e & PF 2e
+### For DnD 5e & PF2e
 Players need to select their token and a target token:
 * For melee attacks in range, it generates a slash animation.
 * For melee attacks out of range or ranged attacks, it generates a missile animation.
@@ -17,7 +17,7 @@ Players need to select their token and a target token:
 ### For DnD 5e
 The color depends on the damage type or the spell school.
 
-### For PF 2e
+### For PF2e
 The color depends on the damage type or a mix of all the spell traditions.
 
 ## Contribute for New Systems
