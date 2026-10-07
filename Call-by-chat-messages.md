@@ -11,9 +11,9 @@ Here is the list of all the commands (except the prefix and the first word, all 
 * /pfx spray prefillMotionTemplates prefillColorTemplates particleShapes --multiple
 * /pfx gravitate prefillMotionTemplates prefillColorTemplates particleShapes --multiple
 * /pfx missile prefillMotionTemplate prefillColorTemplate particleShape --multiple --curve
-* /pfx query id
-* /pfx duplicate id
-* /pfx manage
+* /pfx query id            (since 2.7.0)
+* /pfx duplicate id        (since 2.7.0)
+* /pfx manage     (since 2.7.0)
 * /pfx help
 
 
