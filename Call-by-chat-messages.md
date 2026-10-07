@@ -6,10 +6,16 @@ It adds a message response in the chat with id of the generated (or deleted) emi
 Here is the list of all the commands (except the prefix and the first word, all the following words is optional commands) :
 * /pfx stopAll --instant
 * /pfx stopById id --instant
+* /pfx stopWorkflow id --instant --all
+* /pfx pause id --all --resume
 * /pfx spray prefillMotionTemplates prefillColorTemplates particleShapes --multiple
 * /pfx gravitate prefillMotionTemplates prefillColorTemplates particleShapes --multiple
 * /pfx missile prefillMotionTemplate prefillColorTemplate particleShape --multiple --curve
+* /pfx query id
+* /pfx duplicate id
+* /pfx manage
 * /pfx help
+
 
 ```/pfx spray ray death ice```
 
