@@ -4,7 +4,7 @@ The purpose of this module is to generate animations by spawning particles and m
 
 The module contains several methods to generate particles:
 * By chat message using /pfx prefix for prefill template ([Example](https://github.com/jdeon/foundryvtt-particles-fx/wiki/Call-by-chat-messages)).
-* By script using API methods for more complex behavior ([Example](https://github.com/jdeon/foundryvtt-particles-fx/wiki/Call-by-script)).
+* By script using API methods for more complex behavior ([Example](https://github.com/jdeon/foundryvtt-particles-fx/wiki/Call-by-script)).* By manage pannel if you are GM. To open the manage panel you can do it in the settings, with `/pfx manage` or with `game.modules.get("particule-fx").api.emit.showManagerPanel()`
 
 ![Poison breath example](https://raw.githubusercontent.com/jdeon/foundryvtt-particles-fx/main/doc/pfx-poison-Animation.gif)
 
